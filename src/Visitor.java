@@ -67,6 +67,8 @@ public class Visitor extends Person implements Comparable<Visitor> {
         if (getAge() > other.getAge()) {
             return 1;
         }
+        // Same age, so the identifier decides; without this the order would depend on the
+        // order the data happened to arrive in, and sorting the same list twice could differ.
         return getId().compareTo(other.getId());
     }
 

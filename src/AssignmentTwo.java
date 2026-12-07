@@ -281,6 +281,12 @@ public class AssignmentTwo {
         restored.displayAttractions();
         compareParks(original, restored);
 
+        System.out.println(" The restored ride can still run, so the park is a working park again:");
+        Attraction restoredRide = restored.find("R1");
+        if (restoredRide != null) {
+            restoredRide.runCycle();
+        }
+
         System.out.println(" Case 1 - the file does not exist:");
         ParkBackup.load(MISSING_FILE);
 
@@ -334,16 +340,39 @@ public class AssignmentTwo {
             }
             String operatorBefore = (before.getOperator() == null) ? "none" : before.getOperator().getId();
             String operatorAfter = (after.getOperator() == null) ? "none" : after.getOperator().getId();
-            boolean matches = before.getWaitingCount() == after.getWaitingCount()
-                    && before.getHistorySize() == after.getHistorySize()
-                    && operatorBefore.equals(operatorAfter);
+            String waitingBefore = visitorIds(before.getWaitingVisitors());
+            String waitingAfter = visitorIds(after.getWaitingVisitors());
+            String historyBefore = visitorIds(before.getServedVisitors());
+            String historyAfter = visitorIds(after.getServedVisitors());
+            // The details are compared as well as the counts, because the brief asks whether the
+            // visitors in each line and each history are the same people after the restore.
+            boolean matches = operatorBefore.equals(operatorAfter)
+                    && waitingBefore.equals(waitingAfter)
+                    && historyBefore.equals(historyAfter);
             System.out.println("   " + before.getAttractionId() + " " + before.getAttractionName()
-                    + " | waiting " + before.getWaitingCount() + " -> " + after.getWaitingCount()
-                    + " | served " + before.getHistorySize() + " -> " + after.getHistorySize()
-                    + " | operator " + operatorBefore + " -> " + operatorAfter
-                    + " | match: " + matches);
+                    + " | operator " + operatorBefore + " -> " + operatorAfter);
+            System.out.println("      waiting " + waitingBefore + " -> " + waitingAfter);
+            System.out.println("      served  " + historyBefore + " -> " + historyAfter);
+            System.out.println("      details match: " + matches);
         }
         System.out.println(" Attractions restored: " + restored.size() + " of " + original.size() + ".");
+    }
+
+    /**
+     * Joins the identifiers of a list of visitors into one readable line.
+     *
+     * @param visitors the visitors to list
+     * @return the identifiers between square brackets
+     */
+    private static String visitorIds(List<Visitor> visitors) {
+        StringBuilder builder = new StringBuilder("[");
+        for (int index = 0; index < visitors.size(); index++) {
+            if (index > 0) {
+                builder.append(", ");
+            }
+            builder.append(visitors.get(index).getId());
+        }
+        return builder.append("]").toString();
     }
 
     /**

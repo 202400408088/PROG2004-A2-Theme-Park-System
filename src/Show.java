@@ -26,6 +26,8 @@ public class Show extends Attraction {
      */
     @Override
     public boolean canRunCycle() {
+        // No queue check here on purpose: the audience may be empty, but the performance is
+        // still booked, so the only condition is that somebody is in charge of it.
         return hasOperator();
     }
 

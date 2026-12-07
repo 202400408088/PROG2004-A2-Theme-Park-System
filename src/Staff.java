@@ -76,6 +76,8 @@ public class Staff extends Person {
             return;
         }
         target.recordInspection(result);
+        // The item is reopened only after the result has been recorded, so nothing can run
+        // in the moment between the verdict and the reopening.
         target.endInspection();
         System.out.println("   [INSPECTION] " + getName() + " finished inspecting "
                 + target.getInspectableName() + " with result: " + result + ".");

@@ -52,6 +52,8 @@ public class Toilet implements Inspectable {
     @Override
     public void beginInspection(Staff inspector) {
         underInspection = true;
+        // A facility is unusable while it is being inspected, so closing it is part of the
+        // inspection rather than something the caller has to remember to do.
         open = false;
         String name = (inspector == null) ? "a member of staff" : inspector.getName();
         System.out.println("   [SAFETY] " + toiletName + " (" + location + ") is now CLOSED for inspection by "
