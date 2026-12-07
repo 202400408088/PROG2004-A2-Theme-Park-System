@@ -9,9 +9,27 @@ register, a text-file backup, and a concurrent runner that operates several attr
 ## How to compile and run
 
 The project uses plain Java with no external libraries. It was developed and tested with JDK 17.
+There is no package declaration, so the classes can be compiled from the `src` folder as they are.
+
+From a terminal on macOS, Linux or Git Bash, where the shell expands the wildcard:
 
 ```
 javac -encoding UTF-8 -d out src/*.java
+java -cp out AssignmentTwo
+```
+
+From Windows PowerShell, where the wildcard is passed to `javac` unchanged and must be expanded first:
+
+```
+javac -encoding UTF-8 -d out (Get-ChildItem src\*.java)
+java -cp out AssignmentTwo
+```
+
+From Windows Command Prompt, list the sources explicitly or use a response file:
+
+```
+dir /b src\*.java > sources.txt
+javac -encoding UTF-8 -d out @sources.txt
 java -cp out AssignmentTwo
 ```
 
